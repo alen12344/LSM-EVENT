@@ -1,58 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LMS EVENT 🚀
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+LMS Event adalah sebuah platform website berbasis Laravel yang digunakan untuk manajemen pendaftaran event, seminar, dan pelatihan. Sistem ini mendukung berbagai jenis pendaftar (Mahasiswa, Dosen, Karyawan, Umum) dengan field pendataan yang dinamis, serta dilengkapi integrasi pembayaran Midtrans dan pembuatan Sertifikat/QR Code otomatis.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🌟 Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🧑‍💻 Fitur Pengguna (Pendaftar)
+- **Registrasi Akun Dinamis**:
+  - Pendaftaran dengan kategori spesifik:
+    - **Mahasiswa**: Wajib isi NPM & Asal Universitas.
+    - **Dosen**: Wajib isi NIN & Asal Universitas.
+    - **Karyawan**: Wajib isi NIK & Tempat Kerja.
+    - **Umum**: Wajib isi NIK KTP (16 digit).
+- **Dashboard Peserta**: 
+  - Tampilan sapaan waktu otomatis (Pagi/Siang/Sore/Malam).
+  - Melacak status pendaftaran event (Berhasil, Menunggu, dll).
+  - Mengunduh E-Certificate.
+- **Pembayaran Otomatis**: Integrasi Midtrans (QRIS, GoPay, Bank Transfer) untuk memproses pembayaran langsung di website.
+- **E-Ticket & QR Code**: Tiket dan QR Code di-generate otomatis setelah pembayaran sukses.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 👑 Fitur Admin
+- Manajemen **Event** (Tambah, Edit, Hapus, Upload Banner).
+- Manajemen **Pendaftar & Status Pembayaran**.
+- Upload **Sertifikat** kelulusan untuk para peserta.
+- Pengaturan kustomisasi link Sosial Media.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🛠️ Teknologi yang Digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend**: Laravel (PHP)
+- **Frontend**: Blade Templating, Vanilla CSS (Glassmorphism UI)
+- **Database**: MySQL
+- **Payment Gateway**: Midtrans
+- **Package Tambahan**:
+  - `simplesoftwareio/simple-qrcode` (Untuk generate QR)
+  - `picqer/php-barcode-generator` (Untuk generate Barcode)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## 🚀 Cara Instalasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Jika kamu ingin menjalankan project ini di komputer lokalmu, ikuti langkah-langkah berikut:
 
+### 1. Kebutuhan Sistem
+Pastikan di komputermu sudah ter-install:
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- MySQL / MariaDB
+
+### 2. Clone & Setup Project
 ```bash
-composer require laravel/boost --dev
+# Clone repository
+git clone https://github.com/alen12344/LSM-EVENT.git
 
-php artisan boost:install
+# Masuk ke folder project
+cd LSM-EVENT
+
+# Install dependencies PHP & Node.js
+composer install
+npm install
+
+# Copy file .env
+copy .env.example .env  # (Untuk Windows)
+cp .env.example .env    # (Untuk Mac/Linux)
+
+# Generate Application Key
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 3. Konfigurasi Database & Midtrans
+Buka file `.env`, lalu atur bagian database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database_kamu
+DB_USERNAME=root
+DB_PASSWORD=
+```
+Atur juga konfigurasi Midtrans kamu (buat akun Sandbox di Midtrans):
+```env
+MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxx
+MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxx
+MIDTRANS_IS_PRODUCTION=false
+```
 
-## Contributing
+### 4. Migrasi Database & Seeding
+```bash
+# Jalankan migrasi dan isi data awal (akun Admin bawaan)
+php artisan migrate:fresh --seed
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 5. Jalankan Server Lokal
+Karena kita menggunakan Vite untuk aset (CSS/JS), kamu butuh **dua terminal**:
 
-## Code of Conduct
+**Terminal 1 (Laravel Server):**
+```bash
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**Terminal 2 (Vite Assets):**
+```bash
+npm run dev
+```
 
-## Security Vulnerabilities
+Buka website di browser: `http://localhost:8000`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🔑 Akun Default Admin
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Setelah melakukan `migrate --seed`, kamu bisa login menggunakan akun admin berikut:
+
+- **Email:** `admin@lms.com`
+- **Password:** `password`
+
+---
+
+## 💡 Kontribusi
+Project ini dikembangkan untuk kebutuhan manajemen event yang modern, cepat, dan responsif dengan tema visual "Vivid Dark Glassmorphism".
+
+Jika ada error, silakan buat *Issues* di repository ini!
